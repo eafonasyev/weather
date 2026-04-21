@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: weather
+  datasource:
+    url: jdbc:postgresql://localhost:5432/postgres?currentSchema=weather
+    username: weather_user
+    password: weather_user
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        default_schema: weather
+
+server:
+  port: 8080
+
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+
+logging:
+  level:
+    com.eafonasyev.weather: DEBUG
+    org.hibernate.SQL: WARN
